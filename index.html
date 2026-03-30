@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="./resurse/css/general.css" type="text/css" />
     <link rel="stylesheet" href="./resurse/css/nav.css" type="text/css" />
     <link rel="stylesheet" href="./resurse/css/galerie-statica.css" type="text/css" />
+    <link rel="stylesheet" href="./resurse/css/print.css" type="text/css" media="print" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Eater&family=Madimi+One&display=swap" rel="stylesheet">
@@ -28,6 +29,12 @@
     <header>
         <h1>Pixel <span>Park</span></h1>
         <nav>
+            <label id="hamburger" for="ch-menu">
+                <img src="resurse/imagini/Hamburger_icon_alb.png" alt="menu">    
+            </label>
+            
+            
+            <input type="checkbox" id="ch-menu"/>
             <ul class="meniu">
                 <li>
                     <div class="text-icon">Acasă</div>
@@ -38,22 +45,24 @@
                         <li><a href="#evenimente">Evenimente</a></li>
                     </ul>
                 </li>
-                <li><div>Program</div>
+                <li><div><span class="fas fa-clock"></span> Program</div>
                     <ul>
                         <li><a href="#program-detaliat">Zilele Săptămânii</a></li>
                         <li><a href="#faq">Întrebări frecvente</a></li>
                     </ul>
                 </li>
-                <li><div>Filme</div>
+                <li><div><span class="fas fa-film"></span> Filme</div>
                     <ul>
-                        <li><a href="#galerie-statica">Top Filme</a></li>
+                        
+                        <li><a href="#galerie-statica">Top Filme </a></li>
                         <li><a href="#back-on-the-screen">Back on the screen</a></li>
                     </ul>
                 </li>
                 <li>
-                    <div>Inregistrarea</div>
+                    <div><span class="fas fa-user-plus"></span> Inregistrarea</div>
                     <ul>
-                        <li><a href="#inregistrare">Inregistrare</a></li>
+                        <li><a href="inregistrare.html">Pagina Inregistrare</a></li>
+                        <li><a href="#inregistrare">Instructiuni Inregistrare</a></li>
                     </ul>
 
                 </li>
@@ -311,6 +320,19 @@
                     <summary>Sunt disponibile subtitrări pentru persoanele cu deficiențe de auz?</summary>
                     <p>Da, oferim proiecții speciale cu subtitrări descriptive. Verificați eticheta <i>Closed Captions</i> în programul săptămânal.</p>
                 </details>
+        </section>
+
+        <section id="inregistrare">
+            <h2>Inregistrare Membru Pixel Park</h2>
+            <p>Creează-ți cont și beneficiază de oferte exclusive, acces prioritar la filmele săptămânii și alte privilegii. Inregistrarea este gratuită și ușoară!</p>
+            <p><strong>Pentru a te inregistra:</strong></p>
+            <ol>
+                <li>Completează formularul cu datele tale personale</li>
+                <li>Confirmă adresa de email</li>
+                <li>Alege-ți o parolă sigură</li>
+                <li>Acceptă termenii și condițiile</li>
+                <li>Gata! Ești acum membru Pixel Park</li>
+            </ol>
         </section>
     </main>
 

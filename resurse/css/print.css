@@ -1,0 +1,202 @@
+
+
+@page {
+    
+    margin: 2cm 1cm 2cm 2cm; 
+}
+
+@page :left {
+    margin: 2cm 1cm 2cm 2cm; 
+}
+@page :right {
+    margin: 2cm 2cm 2cm 1cm; 
+}
+
+img, video, iframe, audio, picture, source {
+    display: none !important;
+}
+
+
+figure, figcaption {
+    display: none !important;
+}
+
+
+a[href="#"] {
+    display: none !important;
+}
+
+
+#grid-pagina {
+    display: block !important;
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+    pointer-events: none;
+}
+
+
+header h1 {
+    page-break-after: avoid;
+    text-align: center;
+    margin-bottom: 20px;
+    page-break-inside: avoid;
+}
+
+header h1 span {
+    display: inline;
+}
+
+
+nav ul.meniu {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    transform: none !important;
+    margin: 20px 0;
+    padding-left: 20px;
+    page-break-after: always;
+}
+
+nav ul.meniu > li {
+    display: list-item;
+    list-style: disc;
+    margin-bottom: 10px;
+    width: auto !important;
+    border: none !important;
+    position: static;
+    min-width: auto;
+}
+
+nav ul.meniu > li > a {
+    display: inline;
+    padding: 0 !important;
+    height: auto;
+    width: auto !important;
+    background: none !important;
+    color: inherit;
+    text-decoration: none;
+    font-size: inherit;
+}
+
+nav ul.meniu > li > a::after {
+    display: none;
+}
+
+nav ul.meniu > li > a:hover::after {
+    display: none;
+}
+
+nav ul.meniu > li > div:not(.text-icon):not(.imag-icon) {
+    display: inline;
+}
+
+nav ul.meniu > li > .text-icon {
+    display: inline;
+}
+
+nav ul.meniu > li > .imag-icon {
+    display: none;
+}
+
+
+nav ul.meniu > li > ul {
+    display: block !important;
+    position: static !important;
+    list-style: circle;
+    margin: 5px 0 5px 30px;
+    padding: 0;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    background: none;
+}
+
+nav ul.meniu > li > ul > li {
+    display: list-item;
+    list-style: circle;
+    margin: 5px 0;
+}
+
+nav ul.meniu > li > ul > li > a {
+    display: inline;
+    text-decoration: none;
+    color: inherit;
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+}
+
+
+footer {
+    page-break-before: always;
+}
+
+
+footer p:first-of-type,
+footer p:last-of-type {
+    position: fixed;
+    top: 2cm;
+    right: 1cm;
+    width: 50%;
+    border: 3px double black;
+    padding: 20px;
+    background: white;
+    page: first;
+    text-align: center;
+    font-weight: bold;
+}
+
+
+body::before {
+    content: "Kira-Maria\ACazanciucu";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    height: 10%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: bold;
+    color: rgba(0, 0, 0, 0.3);
+    text-align: center;
+    white-space: pre-line;
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+nav {
+    position: static;
+    margin: 20px 0;
+}
+
+#hamburger {
+    display: none !important;
+}
+
+#ch-menu {
+    display: none !important;
+}
+
+
+* {
+    page-break-inside: avoid;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+    page-break-inside: avoid;
+}
+
+p {
+    orphans: 3;
+    widows: 3;
+}
