@@ -1,0 +1,136 @@
+nav {
+  --latime-buton: 130px;
+  --inaltime-buton: 30px;
+  background-color: var(--culoare-contur);
+}
+
+#hamburger, #ch-menu {
+  display: none;
+}
+
+ul.meniu, ul.meniu ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+.text-icon, .imag-icon {
+  vertical-align: middle;
+  display: inline-block;
+}
+
+ul.meniu {
+  display: flex;
+  position: relative;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background-color: var(--culoare-contur);
+}
+
+ul.meniu ul {
+  display: none;
+  animation: animatie_submeniu 1s linear;
+  transform-origin: center center;
+}
+ul.meniu li {
+  cursor: pointer;
+  width: var(--latime-buton);
+  height: var(--inaltime-buton);
+  background-color: var(--culoare-box);
+  color: var(--text-main);
+  text-align: center;
+  line-height: var(--inaltime-buton);
+  border: 1px solid var(--culoare-contur);
+  transition: all 0.5s linear;
+}
+
+@keyframes animatie_submeniu {
+  0% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  50% {
+    transform: scaleY(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+ul.meniu > li:hover ul {
+  display: block;
+  position: absolute;
+  z-index: 10;
+}
+
+.meniu > li {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+ul.meniu > li:hover {
+  background-color: var(--culoare-contur);
+  color: white;
+}
+
+ul.meniu a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+ul.meniu li:hover {
+  background-color: var(--culoare-contur);
+  color: white;
+}
+
+ul.meniu > li::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(270deg, white 0%, grey 50%, rgba(0, 0, 0, 0) 100%);
+  transition: width 0.4s ease;
+}
+
+ul.meniu > li:hover::after {
+  width: 100%;
+}
+
+.meniu li ul {
+  position: absolute;
+  top: 200%;
+  left: 0;
+  list-style: none;
+  padding: 0;
+  transform: translateY(-50px) scaleY(0);
+  transform-origin: center center;
+  opacity: 0;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.meniu li ul li a {
+  color: black;
+}
+
+.meniu li:hover ul {
+  top: 100%;
+  transform: translateY(0) scaleY(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.meniu li ul li a:hover {
+  background: black;
+  color: white;
+}

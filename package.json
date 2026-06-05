@@ -1,0 +1,29 @@
+{
+  "name": "proiect-tw-211---copy",
+  "version": "1.0.0",
+  "description": "site cinema online ",
+  "keywords": [
+    "cinema",
+    "popcorn"
+  ],
+  "homepage": "https://github.com/kirica2005-a11y/proiect-tw-211#readme",
+  "bugs": {
+    "url": "https://github.com/kirica2005-a11y/proiect-tw-211/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kirica2005-a11y/proiect-tw-211.git"
+  },
+  "license": "ISC",
+  "author": "Kira-Maria Cazanciuc",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "ejs": "^6.0.1",
+    "express": "^5.2.1",
+    "sass": "^1.100.0"
+  }
+}

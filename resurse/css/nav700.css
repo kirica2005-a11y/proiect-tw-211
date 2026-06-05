@@ -1,0 +1,50 @@
+#hamburger{
+    display: block;
+}
+
+#hamburger> img{
+    height: 3em;
+    width: auto;
+}
+
+ul.meniu{
+    display: none;
+}
+
+#ch-menu:checked+ul.meniu{
+    display: block;
+    position: absolute;
+    z-index: 10;
+    width: 100%;
+    transform-origin:top left;
+
+    animation:fallMenu 0.6s ease forwards;
+}
+
+@keyframes fallMenu{
+    0%{
+        transform: rotate(-90deg) scale(0);
+        opacity:0;
+    }
+
+    100%{
+        transform: rotate(0deg) scale(1);
+        opacity:1;
+    }
+}
+ul.meniu li{
+    width: 100%;
+}
+
+ul.meniu ul{
+    width: 100%;
+    
+}
+
+.meniu > li::after{
+    display:none;
+}
+.meniu li:hover > ul{
+    display:block;
+    animation: none;
+}

@@ -9,16 +9,18 @@
     <meta name="msapplication-TileColor" content="#00aba9">
     <title>Pixel Park</title>
     
-    <link rel="icon" type="image/png" href="./resurse/imagini/favicon/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="./resurse/imagini/favicon/favicon.svg" />
-    <link rel="shortcut icon" href="./resurse/imagini/favicon/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="./resurse/imagini/favicon/apple-touch-icon.png" />
-    <link rel="manifest" href="./resurse/imagini/favicon/site.webmanifest" />
+    <link rel="icon" type="image/png" href="/resurse/imagini/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/resurse/imagini/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="/resurse/imagini/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/resurse/imagini/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/resurse/imagini/favicon/site.webmanifest" />
     
-    <link rel="stylesheet" href="./resurse/css/general.css" type="text/css" />
-    <link rel="stylesheet" href="./resurse/css/nav.css" type="text/css" />
-    <link rel="stylesheet" href="./resurse/css/galerie-statica.css" type="text/css" />
-    <link rel="stylesheet" href="./resurse/css/print.css" type="text/css" media="print" />
+    <link rel="stylesheet" href="/resurse/css/incercare.css" type="text/css" />
+    <link rel="stylesheet" href="/resurse/css/nav.css" type="text/css" />
+    <link rel="stylesheet" href="/resurse/css/nav1000.css" type="text/css" media="screen and (max-width:1000px)" />
+    <link rel="stylesheet" href="/resurse/css/nav700.css" type="text/css" media="screen and (max-width:700px)" />
+    <link rel="stylesheet" href="/resurse/css/galerie-statica.css" type="text/css" />
+    <link rel="stylesheet" href="/resurse/css/style.css" type="text/css" media="print" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Eater&family=Madimi+One&display=swap" rel="stylesheet">
@@ -27,10 +29,14 @@
 <body>
 
     <header>
-        <h1>Pixel <span>Park</span></h1>
+        <h1>
+            <i class="fa-solid fa-ticket fa-bounce"></i>
+            Pixel <span>Park</span>
+            <i class="fa-solid fa-ticket fa-bounce"></i>
+        </h1>
         <nav>
             <label id="hamburger" for="ch-menu">
-                <img src="resurse/imagini/Hamburger_icon_alb.png" alt="menu">    
+                <img src="/resurse/imagini/Hamburger_icon_alb.png" alt="menu">    
             </label>
             
             
@@ -67,8 +73,8 @@
 
                 </li>
                 <li> 
-                    <div>Contact</div>
-                    <div class="imag-icon"><span class="fas fa-user"></span></div>
+                    <div class="text-icon">Contact</div>
+                    <div class="imag-icon"><span class="fa-regular fa-envelope"></span></div>
                     <ul>
                         <li><a href="#contact-info">Contact</a></li>
                     </ul>
@@ -99,9 +105,9 @@
                 
                 <figure>
                     <picture>
-                        <source srcset="./resurse/imagini/poza-sala-mica.jpg" media="(max-width: 600px)">
-                        <source srcset="./resurse/imagini/poza-sala-mare.jpg" media="(max-width: 1000px)">
-                        <img src="./resurse/imagini/poza-sala-mega.jpg" alt="Interior sală Pixel Park" title="Sălile noastre dotate cu Dolby Atmos">
+                        <source srcset="/resurse/imagini/poza-sala-mica.jpg" media="(max-width: 600px)">
+                        <source srcset="/resurse/imagini/poza-sala-mare.jpg" media="(max-width: 1000px)">
+                        <img src="/resurse/imagini/poza-sala-mega.jpg" alt="Interior sală Pixel Park" title="Sălile noastre dotate cu Dolby Atmos">
                     </picture>
                     <figcaption>Atmosfera imersivă din sălile noastre Pixel Park.</figcaption>
                 </figure>
@@ -139,7 +145,9 @@
                         </tr>
                         <tr>
                             <td><b>Iată, vine mireasa!</b> (2D)</td>
-                            <td colspan="2">15:00, 20:00</td> <td>12:30, 18:30</td>
+                            <td>15:00, 20:00</td>
+                            <td>15:00, 20:00</td>
+                            <td>12:30, 18:30</td>
                         </tr>
                         <tr>
                             <td><b>Necunoscuții</b> (Horror)</td>
@@ -154,8 +162,8 @@
                         </tr>
                         <tr>
                             <td><i>Documentare Speciale</i></td>
-                            <td>—</td>
-                            <td>09:00 (Matineu)</td>
+                            <td class="text-negru">—</td>
+                            <td class="text-rosu">09:00 (Matineu)</td>
                         </tr>
                     </tbody>
                     <tfoot>
@@ -176,40 +184,42 @@
                     <li>Standard 2D</li>
                     <li>RealD 3D imersiv</li>
                 </ul>
-                <p>Află mai multe despre tehnologia proiecțiilor pe <a href="https://www.imdb.com" target="_blank">IMDb</a>.</p>
+                <p>Află mai multe despre tehnologia proiecțiilor pe <a class="link-continut" href="https://www.imdb.com" target="_blank">IMDb</a>.</p>
             </section>
         </section>
         <section id="galerie-statica">
                 <h2>Cele mai vizionate filme luna aceasta</h2>
-                <div id="grid-galerie">
-                    <figure>
-                        <a href="resurse/imagini/1280_thumbnail_1-bx200x286.jpg">
-                            <img src="resurse/imagini/1280_thumbnail_1-bx200x286.jpg" alt="Cel mai tare din parcare">
-                        </a>
-                        <figcaption>Cel mai tare din parcare (Click)</figcaption>
-                    </figure>
-                    <figure>
-                    <img src="resurse/imagini/1270_thumbnail_2-bx200x286.jpg" alt="Autostrada crimei">
-                    <figcaption>Autostrada crimei</figcaption>
-                    </figure>
-                    <figure>
-                    <img src="resurse/imagini/1297_thumbnail_2-bx200x286.jpg" alt="Iată, vine mireasa!">
-                    <figcaption>Iată, vine mireasa!</figcaption>
-                    </figure>
-                    <figure>
-                    <img src="resurse/imagini/1333_thumbnail_1-bx200x286.jpg" alt="Necunoscuții">
-                    <figcaption>Necunoscuții</figcaption>
-                    </figure>
-                    <figure>
-                    <img src="resurse/imagini/1262_thumbnail_1-bx200x286.jpg" alt="La răscruce de vânturi">
-                    <figcaption>La răscruce de vânturi</figcaption>
-                    </figure>
-                    <figure>
-                    <img src="resurse/imagini/1299_thumbnail_2-bx200x286.jpg" alt="Hopperi">
-                    <figcaption>Hopperi</figcaption>
-                    </figure>
-                
-                </div>
+                    <div class="container-galerie">
+                        <div id="grid-galerie">
+                            <figure>
+                                <a href="/resurse/imagini/1280_thumbnail_1-bx200x286.jpg">
+                                    <img src="/resurse/imagini/1280_thumbnail_1-bx200x286.jpg" alt="Cel mai tare din parcare">
+                                </a>
+                                <figcaption>Cel mai tare din parcare (Click)</figcaption>
+                            </figure>
+                            <figure>
+                            <img src="/resurse/imagini/1270_thumbnail_2-bx200x286.jpg" alt="Autostrada crimei">
+                            <figcaption>Autostrada crimei</figcaption>
+                            </figure>
+                            <figure>
+                            <img src="/resurse/imagini/1297_thumbnail_2-bx200x286.jpg" alt="Iată, vine mireasa!">
+                            <figcaption>Iată, vine mireasa!</figcaption>
+                            </figure>
+                            <figure>
+                            <img src="/resurse/imagini/1333_thumbnail_1-bx200x286.jpg" alt="Necunoscuții">
+                            <figcaption>Necunoscuții</figcaption>
+                            </figure>
+                            <figure>
+                            <img src="/resurse/imagini/1262_thumbnail_1-bx200x286.jpg" alt="La răscruce de vânturi">
+                            <figcaption>La răscruce de vânturi</figcaption>
+                            </figure>
+                            <figure>
+                            <img src="/resurse/imagini/1299_thumbnail_2-bx200x286.jpg" alt="Hopperi">
+                            <figcaption>Hopperi</figcaption>
+                            </figure>
+                        
+                        </div>
+                    </div>
             </section>
         
 
@@ -261,7 +271,7 @@
                     <p>în cazul în care vzionati mai mult de cinci <b>filme</b> intr-o luna primiți si un card de fidelitate pentru puncte bonus!</p>
                 </article>
             <p>Descarcă ticketul tău pentru oferta noastră specială "Rise and Shine" și bucură-te de reduceri exclusive la biletele matinale! <br>: 
-                <a href="./resurse/imagini/oferte.pdf" download="Oferte_Rise_and_Shine_2026.pdf">Descarcă PDF Oferte</a>
+                <a href="/resurse/imagini/oferte.pdf" download="Oferte_Rise_and_Shine_2026.pdf">Descarcă PDF Oferte</a>
             </p>
         </section>
         
@@ -285,15 +295,25 @@
 
         <section id="back-on-the-screen">
             <h2>Back on the Screen</h2>
-            <div>
-                <a href="https://www.youtube.com/embed/0pdqf4P9MB8" target="ifr-cinema">La La Land</a> |
-                <a href="https://www.youtube.com/embed/Z9AYPxH5NTM" target="ifr-cinema">Call Me By Your Name</a> |
-                <a href="https://www.youtube.com/embed/T0MmkG_nG1U" target="ifr-cinema">Me Before You</a>
-            </div>
-            <iframe name="ifr-cinema" width="560" height="315" src="https://www.youtube.com/embed/0pdqf4P9MB8" title="YouTube video player" allowfullscreen></iframe>
             
+
+            <div class="container-iframe">
+
+                <div class="taburi-iframe">
+                    <a href="https://www.youtube.com/embed/0pdqf4P9MB8" target="ifr-cinema">La La Land</a>
+                    <a href="https://www.youtube.com/embed/Z9AYPxH5NTM" target="ifr-cinema">Call Me By Your Name</a>
+                    <a href="https://www.youtube.com/embed/T0MmkG_nG1U" target="ifr-cinema">Me Before You</a>
+                </div>
+
+                <iframe 
+                    name="ifr-cinema"
+                    src="https://www.youtube.com/embed/0pdqf4P9MB8"
+                    title="YouTube video player">
+                </iframe>
+
+            </div>
             <p>Vezi detalii despre premii pe: <br>
-                <a href="https://www.oscars.org/oscars/ceremonies/2024#awards-list-id-123456789">https://www.oscars.org/oscars/<wbr>ceremonies/2024#awards-<wbr>list-id-123456789</a>
+                <a class="link-continut" href="https://www.oscars.org/oscars/ceremonies/2024#awards-list-id-123456789">https://www.oscars.org/oscars/<wbr>ceremonies/2024#awards-<wbr>list-id-123456789</a>
             </p>
         </section>
 
@@ -336,7 +356,7 @@
         </section>
     </main>
 
-    <footer>
+    <footer id="footer-site">
         <section id="contact-info">
             <h2>Contact Pixel Park</h2>
             <address>
@@ -349,19 +369,19 @@
             </address>
         </section>
         
-        <p><a href="#welcome">Înapoi la începutul paginii</a></p>
-        
         <p>
             <small>
                 Copyright &copy; <time datetime="2026-03-02">2 martie 2026</time> Kira-Maria Cazanciuc. 
                 Toate drepturile rezervate.
             </small>
         </p>
+        <a href="#" class="link-top" title="Sari la începutul paginii Pixel Park">
+            <div id="sageata-sus">
+                <span>&#8593;</span>
+            </div>
+        </a>
+        <p id="banner">Acesta este un proiect școlar!</p>
     </footer>
-    <a href="#welcome" class="link-top" title="Sari la începutul paginii Pixel Park">
-        <div class="cerc-buton">
-            <span class="sageata-sus">&#8593;</span>
-        </div>
-    </a>
+    <div id="watermark"></div>
 </body>
 </html>

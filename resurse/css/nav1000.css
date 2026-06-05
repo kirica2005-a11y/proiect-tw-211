@@ -1,0 +1,18 @@
+.text-icon{
+    display: none;
+}
+.meniu > li{
+    font-size:0.9rem;
+}
+ul.meniu li > div{
+        font-size: 0;
+    }
+
+    
+ul.meniu li i,
+ul.meniu li span{
+    font-size: 1rem;
+    justify-content: center;
+    align-items: center;
+    
+}

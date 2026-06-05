@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <title>Pixel Park</title>
+    <meta name="description" content="La Pixel Park, universul cinematografic prinde viață printr-o selecție variată de proiecții, cu opțiunea de achiziționare online a biletelor și oferte speciale.">
+    <meta name="keywords" content="cinematograf, cinema, Pixel Park, cinematograf Pixel Park, cinema Pixel Park, filme, proiecții, bilet online, oferte speciale, abonamente">
+
+    <%- include('../fragmente/head.ejs')%>
+
+    
+</head>
+<body>
+
+    <%- include('../fragmente/header.ejs')%>
+
+    <main id="grid-pagina">
+        <section id="welcome">
+            
+            <hgroup>
+                <h2>Bine ați venit la Pixel Park</h2>
+                <p>Cea mai modernă <b>experiență cinematografică</b> din oraș</p>
+            </hgroup>
+
+            <article>
+                <h3>Descoperă magia cinematografului nostru</h3>
+                <p class="intro">
+                    Vă mulțumim că ați ales site-ul <b>Pixel Park</b>. 
+                    <i>"Mai mulți pixeli, mai puține cozi!"</i> este deviza noastră. 
+                    Folosim tehnologia <dfn id="def-4k">4K Nativ</dfn> (rezoluție de aproximativ 4000 de pixeli pe orizontală) pentru o claritate incredibilă.
+                </p>
+                <p>Ip: <%- locals.ip %></p>
+                <blockquote cite="https://pixelpark.ro/recenzii">"Pixel Park oferă cea mai clară proiecție digitală pe care am testat-o anul acesta. Un standard de neegalat în industrie." - Movie Tech Review</blockquote>
+                <p><strong>Atenție:</strong> Membrii comunității noastre beneficiază de acces prioritar la <b>filmele săptămânii</b>!</p>
+                
+                <figure>
+                    <picture>
+                        <source srcset="/resurse/imagini/poza-sala-mica.jpg" media="(max-width: 600px)">
+                        <source srcset="/resurse/imagini/poza-sala-mare.jpg" media="(max-width: 1000px)">
+                        <img src="/resurse/imagini/poza-sala-mega.jpg" alt="Interior sală Pixel Park" title="Sălile noastre dotate cu Dolby Atmos">
+                    </picture>
+                    <figcaption>Atmosfera imersivă din sălile noastre Pixel Park.</figcaption>
+                </figure>
+            </article>
+        </section>
+        <section id="catalog-complet">
+            <h2>Catalog și Program Pixel Park</h2>
+            <p>Explorează tot ce avem de oferit în universul nostru digital.</p>
+
+            <section id="program-detaliat">
+                <h3>Programul de rulare a filmelor</h3>
+                <div class="container-tabel">
+                <table id="program-zile">
+                    <caption>Programul de rulare a filmelor în perioada 9 - 15 Martie 2026</caption>
+                    <thead>
+                        <tr>
+                            <th>Film</th>
+                            <th>Luni - Joi</th>
+                            <th>Vineri</th>
+                            <th>Sâmbătă - Duminică</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>Cel mai tare din parcare</b> (2D)</td>
+                            <td>14:00, 18:00</td>
+                            <td>14:00, 19:30</td>
+                            <td>11:00, 16:00, 21:00</td>
+                        </tr>
+                        <tr>
+                            <td><b>Autostrada crimei</b> (3D)</td>
+                            <td>16:30, 21:00</td>
+                            <td>17:00, 22:00</td>
+                            <td>14:30, 20:00</td>
+                        </tr>
+                        <tr>
+                            <td><b>Iată, vine mireasa!</b> (2D)</td>
+                            <td>15:00, 20:00</td>
+                            <td>15:00, 20:00</td>
+                            <td>12:30, 18:30</td>
+                        </tr>
+                        <tr>
+                            <td><b>Necunoscuții</b> (Horror)</td>
+                            <td>22:30</td>
+                            <td>23:30</td>
+                            <td>00:00 (Midnight)</td>
+                        </tr>
+                        <tr>
+                            <td><b>Maraton Filme Clasice</b></td>
+                            <td rowspan="2">Nu se proiectează</td> <td>12:00</td>
+                            <td>10:00 - 14:00</td>
+                        </tr>
+                        <tr>
+                            <td><i>Documentare Speciale</i></td>
+                            <td class="text-negru">—</td>
+                            <td class="text-rosu">09:00 (Matineu)</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="4">
+                                * Programul poate suferi modificări. Rezervarea locurilor se face cu 30 de minute înainte.
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+                </div>
+            </section>
+
+            <section id="formate-disponibile">
+                <h3>Formate Video</h3>
+                <p>Alege experiența care ți se potrivește:</p>
+                <ul>
+                    <li>Standard 2D</li>
+                    <li>RealD 3D imersiv</li>
+                </ul>
+                <p>Află mai multe despre tehnologia proiecțiilor pe <a class="link-continut" href="https://www.imdb.com" target="_blank">IMDb</a>.</p>
+            </section>
+        </section>
+        <section id="galerie-statica">
+                <h2>Cele mai vizionate filme luna aceasta</h2>
+                    <div class="container-galerie">
+                        <div id="grid-galerie">
+                            <figure>
+                                <a href="/resurse/imagini/1280_thumbnail_1-bx200x286.jpg">
+                                    <img src="/resurse/imagini/1280_thumbnail_1-bx200x286.jpg" alt="Cel mai tare din parcare">
+                                </a>
+                                <figcaption>Cel mai tare din parcare (Click)</figcaption>
+                            </figure>
+                            <figure>
+                            <img src="/resurse/imagini/1270_thumbnail_2-bx200x286.jpg" alt="Autostrada crimei">
+                            <figcaption>Autostrada crimei</figcaption>
+                            </figure>
+                            <figure>
+                            <img src="/resurse/imagini/1297_thumbnail_2-bx200x286.jpg" alt="Iată, vine mireasa!">
+                            <figcaption>Iată, vine mireasa!</figcaption>
+                            </figure>
+                            <figure>
+                            <img src="/resurse/imagini/1333_thumbnail_1-bx200x286.jpg" alt="Necunoscuții">
+                            <figcaption>Necunoscuții</figcaption>
+                            </figure>
+                            <figure>
+                            <img src="/resurse/imagini/1262_thumbnail_1-bx200x286.jpg" alt="La răscruce de vânturi">
+                            <figcaption>La răscruce de vânturi</figcaption>
+                            </figure>
+                            <figure>
+                            <img src="/resurse/imagini/1299_thumbnail_2-bx200x286.jpg" alt="Hopperi">
+                            <figcaption>Hopperi</figcaption>
+                            </figure>
+                        
+                        </div>
+                    </div>
+            </section>
+        <section id="video-vtt">
+            <h2>Trailer Sintel</h2>
+
+            <video
+                controls
+                preload="metadata"
+                poster="/resurse/imagini/poster-sintel.jpg"
+                class="video-demo"
+            >
+
+                
+                <source src="/resurse/videoclipuri/sintel.mp4" type="video/mp4">
+                <source src="/resurse/videoclipuri/sintel.webm" type="video/webm">
+
+                
+                <track
+                    src="/resurse/videoclipuri/track/ro.vtt"
+                    kind="subtitles"
+                    srclang="ro"
+                    label="Română"
+                    default
+                >
+
+                
+                <track
+                    src="/resurse/videoclipuri/track/en.vtt"
+                    kind="subtitles"
+                    srclang="en"
+                    label="English"
+                >
+
+                Browserul tău nu suportă video.
+            </video>
+        </section>
+
+        <section id="promotii">
+            <h2>Promoții și Oferte</h2>
+            <p>Verifică noile <b>promoții curente</b> pentru <b>bilete online</b>.</p>
+            <h3>Oferte și Promoții Periodice</h3>
+            <div class="container-tabel">
+            <table>
+                <caption>Grila de reduceri Pixel Park</caption>
+                <thead>
+                    <tr>
+                        <th>Tip Ofertă</th>
+                        <th>Descriere</th>
+                        <th>Valabilitate</th>
+                        <th>Reducere</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>Oferta de Luni</b></td>
+                        <td>Bilete la preț unic.</td>
+                        <td>Fiecare Luni</td>
+                        <td>-30%</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2"><b>Abonamente</b></td>
+                        <td>Abonament Standard</td>
+                        <td>Lunar</td>
+                        <td>-20%</td>
+                    </tr>
+                    <tr>
+                        <td>Abonament VIP</td>
+                        <td>Anual</td>
+                        <td>-40%</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="4">Ofertele nu se cumulează cu alte reduceri de student.</td>
+                    </tr>
+                </tfoot>
+            </table>
+            </div>
+            <article>
+                    <h3 class="titlu">Super oferta "Rise and Shine"</h3>
+                    <p><b>Pixel Park</b> oferă <b>reduceri de <s>10%</s> <ins>20%</ins></b> pentru toate biletele cumparate la proiectiile matinale(intre 10:00 și 12:00) .</p>
+                    <p>Oferta este valabilă doar în zilele de Marti, Miercuri si Joi.</p>
+                    <p>în cazul în care vzionati mai mult de cinci <b>filme</b> intr-o luna primiți si un card de fidelitate pentru puncte bonus!</p>
+                </article>
+            <p>Descarcă ticketul tău pentru oferta noastră specială "Rise and Shine" și bucură-te de reduceri exclusive la biletele matinale! <br>: 
+                <a  href="/resurse/imagini/oferte.pdf" download="Oferte_Rise_and_Shine_2026.pdf">Descarcă PDF Oferte</a>
+            </p>
+        </section>
+        
+
+
+        <section id="evenimente">
+            <h2>Evenimente și Noutăți</h2>
+            <ol>
+                <li>
+                    <time datetime="2026-03-10T19:00">10 martie 2026, ora 19:00</time> - 
+                    <b>Avanpremieră exclusivă</b>: Vizionarea în format 3D a celui mai așteptat film al anului.
+                </li>
+                <li>
+                    <time datetime="2026-03-17">17 martie 2026</time> - 
+                    <b>Lunea Reducerilor</b>: Oferim <b>bilete ieftine</b> pentru orice proiecție.
+                </li>
+            </ol>
+            <p>Capacitate săli ocupată acum: <meter value="0.85" min="0" max="1" low="0.3" high="0.7" optimum="0.5">Mare</meter></p>
+            <p>Satisfacție clienți: <meter value="0.95" min="0" max="1" low="0.5" high="0.8" optimum="0.9">Excelentă</meter></p>
+        </section>
+
+        <section id="back-on-the-screen">
+            <h2>Back on the Screen</h2>
+            
+
+            <div class="container-iframe">
+
+                <div class="taburi-iframe">
+                    <a href="https://www.youtube.com/embed/0pdqf4P9MB8" target="ifr-cinema">La La Land</a>
+                    <a href="https://www.youtube.com/embed/Z9AYPxH5NTM" target="ifr-cinema">Call Me By Your Name</a>
+                    <a href="https://www.youtube.com/embed/T0MmkG_nG1U" target="ifr-cinema">Me Before You</a>
+                </div>
+
+                <iframe 
+                    name="ifr-cinema"
+                    src="https://www.youtube.com/embed/0pdqf4P9MB8"
+                    title="YouTube video player">
+                </iframe>
+
+            </div>
+            <p>Vezi detalii despre premii pe: <br>
+                <a class="link-continut" href="https://www.oscars.org/oscars/ceremonies/2024#awards-list-id-123456789">https://www.oscars.org/oscars/<wbr>ceremonies/2024#awards-<wbr>list-id-123456789</a>
+            </p>
+        </section>
+
+        <section id="faq">
+            <h2>Întrebări Frecvente (FAQ)</h2>
+                <p>Tot ce trebuie să știi despre vizita ta la cinema.</p>
+
+                <details>
+                    <summary>Cum pot obține un cod de reducere pentru bilete?</summary>
+                    <p>După ce finalizezi procesul de <b>înregistrare membru</b> pe site-ul nostru, vei primi un <b>cod reducere</b> unic direct în secțiunea <b>contul meu cinema</b>.</p>
+                </details>
+
+                <details>
+                    <summary>Ce beneficii îmi oferă un abonament lunar cinema?</summary>
+                    <p>Un <b>abonament lunar cinema</b> îți oferă acces la 4 filme pe lună, prioritate la <b>rezervare locuri</b> și 20% reducere la barul cinematografului.</p>
+                </details>
+
+                <details>
+                    <summary>Unde pot vedea orarul pentru proiecțiile 2D și 3D?</summary>
+                    <p>Accesați pagina <b>Program</b> pentru a vedea un <b>orar filme</b> detaliat, unde puteți filtra rezultatele în funcție de formatul dorit (2D sau 3D).</p>
+                </details>
+
+                <details>
+                    <summary>Sunt disponibile subtitrări pentru persoanele cu deficiențe de auz?</summary>
+                    <p>Da, oferim proiecții speciale cu subtitrări descriptive. Verificați eticheta <i>Closed Captions</i> în programul săptămânal.</p>
+                </details>
+        </section>
+
+        <section id="inregistrare">
+            <h2>Inregistrare Membru Pixel Park</h2>
+            <p>Creează-ți cont și beneficiază de oferte exclusive, acces prioritar la filmele săptămânii și alte privilegii. Inregistrarea este gratuită și ușoară!</p>
+            <p><strong>Pentru a te inregistra:</strong></p>
+            <ol>
+                <li>Completează formularul cu datele tale personale</li>
+                <li>Confirmă adresa de email</li>
+                <li>Alege-ți o parolă sigură</li>
+                <li>Acceptă termenii și condițiile</li>
+                <li>Gata! Ești acum membru Pixel Park</li>
+            </ol>
+        </section>
+    </main>
+    <%- include('../fragmente/footer.ejs') %>
+    <div id="watermark"></div>
+</body>
+</html>
