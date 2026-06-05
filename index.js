@@ -95,7 +95,7 @@ function compileazaScss(caleScss, caleCss){
         fs.mkdirSync(caleBackup,{recursive:true})
     }
     
-    // la acest punct avem cai absolute in caleScss si  caleCss
+    
 
     let numeFisCss=path.basename(caleCss);
     if (fs.existsSync(caleCss)){
@@ -107,7 +107,7 @@ function compileazaScss(caleScss, caleCss){
 }
 
 
-//la pornirea serverului
+
 vFisiere=fs.readdirSync(obGlobal.folderScss);
 for( let numeFis of vFisiere ){
     if (path.extname(numeFis)==".scss"){
