@@ -1,0 +1,146 @@
+#watermark,
+#banner {
+	display: none;
+}
+
+#grid-pagina {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr;
+	row-gap: 15px;
+	column-gap: 5px;
+	padding: 10px;
+}
+
+
+@media print {
+
+	html,
+	body {
+		position: relative;
+		width: 210mm;
+		overflow: visible !important;
+		background: white;
+		font-family: Arial, sans-serif;
+	}
+
+	footer {
+		page-break-before: always;
+	}
+
+	#banner {
+		display: block;
+		position: fixed;
+		top: 1cm;
+		right: 1cm;
+		width: 50%;
+		border: 4px double black;
+		padding: 10px;
+		background:transparent;
+		text-align: center;
+		font-weight: bold;
+		font-size: 14px;
+		box-sizing: border-box;
+	}
+
+	img,
+	video,
+	iframe,
+	audio,
+	svg,
+	canvas,
+	figure,
+	figcaption,
+	picture,
+	source,
+	.embed,
+	.media,
+	#link-top {
+		display: none !important;
+	}
+
+	a,
+	a:link,
+	a:visited,
+	a:hover,
+	a:active {
+		color: black !important;
+		text-decoration: none !important;
+	}
+
+	#grid-pagina {
+		display: block !important;
+	}
+
+
+
+	h1 {
+		text-align: center;
+		font-size: 34px;
+		margin-top: 8cm;
+		margin-bottom: 2cm;
+		font-weight: bold;
+	}
+
+	nav {
+		width: 60%;
+		margin: auto;
+		padding: 20px;
+		border: 2px solid black;
+		border-radius: 10px;
+		page-break-after: always;
+	}
+
+	nav ul {
+		display: block;
+		list-style-type: disc;
+		padding-left: 25px;
+	}
+
+	nav li {
+		display: list-item;
+		margin-bottom: 10px;
+		font-size: 16px;
+	}
+
+	nav ul ul {
+		margin-top: 5px;
+		margin-left: 20px;
+		list-style-type: circle;
+	}
+
+	#watermark {
+		display: block;
+		position: fixed;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+		width: 60%;
+		height: 10%;
+		text-align: center;
+		z-index: 9999;
+		pointer-events: none;
+	}
+
+	#watermark::after {
+		content: "Cazanciuc\A Kira-Maria";
+		white-space: pre-line;
+		font-size: 42px;
+		font-weight: bold;
+		line-height: 1.5;
+		color: rgba(0, 0, 0, 0.3);
+	}
+}
+
+@page {
+	size: A4 portrait;
+}
+
+@page:left {
+	margin-left: 2cm;
+	margin-right: 1cm;
+}
+
+@page:right {
+	margin-left: 1cm;
+	margin-right: 2cm;
+}

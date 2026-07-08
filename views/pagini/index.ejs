@@ -2,6 +2,7 @@
 <html lang="ro">
 <head>
     <title>Pixel Park</title>
+    
     <meta name="description" content="La Pixel Park, universul cinematografic prinde viață printr-o selecție variată de proiecții, cu opțiunea de achiziționare online a biletelor și oferte speciale.">
     <meta name="keywords" content="cinematograf, cinema, Pixel Park, cinematograf Pixel Park, cinema Pixel Park, filme, proiecții, bilet online, oferte speciale, abonamente">
 
@@ -15,12 +16,13 @@
 
     <main id="grid-pagina">
         <section id="welcome">
-            
+        <hr class="hr-balonase">
+        <button id="btn-schimba-tema" class="btn btn-outline-danger">🌙 Schimbă Tema</button> 
             <hgroup>
                 <h2>Bine ați venit la Pixel Park</h2>
                 <p>Cea mai modernă <b>experiență cinematografică</b> din oraș</p>
             </hgroup>
-
+            
             <article>
                 <h3>Descoperă magia cinematografului nostru</h3>
                 <p class="intro">
@@ -116,40 +118,8 @@
                 <p>Află mai multe despre tehnologia proiecțiilor pe <a class="link-continut" href="https://www.imdb.com" target="_blank">IMDb</a>.</p>
             </section>
         </section>
-        <section id="galerie-statica">
-                <h2>Cele mai vizionate filme luna aceasta</h2>
-                    <div class="container-galerie">
-                        <div id="grid-galerie">
-                            <figure>
-                                <a href="/resurse/imagini/1280_thumbnail_1-bx200x286.jpg">
-                                    <img src="/resurse/imagini/1280_thumbnail_1-bx200x286.jpg" alt="Cel mai tare din parcare">
-                                </a>
-                                <figcaption>Cel mai tare din parcare (Click)</figcaption>
-                            </figure>
-                            <figure>
-                            <img src="/resurse/imagini/1270_thumbnail_2-bx200x286.jpg" alt="Autostrada crimei">
-                            <figcaption>Autostrada crimei</figcaption>
-                            </figure>
-                            <figure>
-                            <img src="/resurse/imagini/1297_thumbnail_2-bx200x286.jpg" alt="Iată, vine mireasa!">
-                            <figcaption>Iată, vine mireasa!</figcaption>
-                            </figure>
-                            <figure>
-                            <img src="/resurse/imagini/1333_thumbnail_1-bx200x286.jpg" alt="Necunoscuții">
-                            <figcaption>Necunoscuții</figcaption>
-                            </figure>
-                            <figure>
-                            <img src="/resurse/imagini/1262_thumbnail_1-bx200x286.jpg" alt="La răscruce de vânturi">
-                            <figcaption>La răscruce de vânturi</figcaption>
-                            </figure>
-                            <figure>
-                            <img src="/resurse/imagini/1299_thumbnail_2-bx200x286.jpg" alt="Hopperi">
-                            <figcaption>Hopperi</figcaption>
-                            </figure>
-                        
-                        </div>
-                    </div>
-            </section>
+        
+        <%- include('../fragmente/galerie.ejs') %>
         <section id="video-vtt">
             <h2>Trailer Sintel</h2>
 
@@ -303,7 +273,34 @@
                     <p>Da, oferim proiecții speciale cu subtitrări descriptive. Verificați eticheta <i>Closed Captions</i> în programul săptămânal.</p>
                 </details>
         </section>
+        <div class="map-section" style="grid-column: 1 / -1; width: 100%; margin-bottom: 30px;">
 
+            <h2>Ghid Vizual Pixel Park - Explorează Cinematograful</h2>
+            
+            <img src="resurse/imagini/cinema-ghid.jpg" 
+                usemap="#ghid-pixelpark"
+                width="500" 
+                style="display: block; margin: 0 auto; max-width: 100%; height: auto;">
+
+            <map name="ghid-pixelpark">
+                <area shape="rect" coords="0,0,500,150" href="#program-detaliat" alt="Vezi Programul Filmelor">
+                <area shape="rect" coords="0,151,500,350" href="#promotii" alt="Vezi Promoții și Oferte">
+                <area shape="rect" coords="0,351,500,1000" href="#inregistrare" alt="Devino Membru Pixel Park">
+            </map>
+                        
+        </div>
+
+        <div class="map-section" style="grid-column: 1 / -1; width: 100%; margin-bottom: 30px;">
+
+            <h2>Locația facultății</h2>
+
+            <iframe
+                src="https://www.google.com/maps?q=Facultatea%20de%20Matematica%20si%20Informatica%20UNIBUC&output=embed"
+                class="map-frame"
+                style="width: 100%; min-height: 350px; border: none;">
+            </iframe>
+
+        </div>
         <section id="inregistrare">
             <h2>Inregistrare Membru Pixel Park</h2>
             <p>Creează-ți cont și beneficiază de oferte exclusive, acces prioritar la filmele săptămânii și alte privilegii. Inregistrarea este gratuită și ușoară!</p>
@@ -319,5 +316,28 @@
     </main>
     <%- include('../fragmente/footer.ejs') %>
     <div id="watermark"></div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+        const butonTema = document.getElementById("btn-schimba-tema");
+        
+        if (butonTema) {
+            // Verificăm la încărcare dacă avem deja tema dark salvată în browser
+            if (localStorage.getItem("tema-salvata") === "dark") {
+            document.body.classList.add("tema-cinema-dark");
+            }
+
+            butonTema.addEventListener("click", function(event) {
+            event.preventDefault();
+            document.body.classList.toggle("tema-cinema-dark");
+            
+            if (document.body.classList.contains("tema-cinema-dark")) {
+                localStorage.setItem("tema-salvata", "dark");
+            } else {
+                localStorage.setItem("tema-salvata", "light");
+            }
+            });
+        }
+        });
+    </script>
 </body>
 </html>

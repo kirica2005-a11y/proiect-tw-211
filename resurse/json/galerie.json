@@ -1,0 +1,59 @@
+{
+    "cale_galerie": "resurse/imagini/galerie",
+    "imagini": [
+        { "cale_imagine": "autostrada.jpg",
+        "titlu": "Autostrada",
+        "descriere": "Film de actiune pe autostrada", 
+        "timp": "08:00-14:00" 
+        },
+        { "cale_imagine": "crima.jpg", 
+        "titlu": "Crima", 
+        "descriere": "Un thriller politist captivant", 
+        "timp": "12:00-18:00", 
+        "alt": "Scena crima" 
+        },
+        { "cale_imagine": "hopperi.jpg", 
+        "titlu": "Hopperi", 
+        "descriere": "O comedie animata", 
+        "timp": "00:00-23:59" 
+        },
+        { "cale_imagine": "mireasa.jpg", 
+        "titlu": "Mireasa", 
+        "descriere": "Drama romantica", 
+        "timp": "16:00-22:00" 
+        },
+        { "cale_imagine": "necunoscutii.jpg", 
+        "titlu": "Necunoscutii", 
+        "descriere": "Horror psihologic", 
+        "timp": "20:00-03:00" 
+        },
+        { "cale_imagine": "rascruce.jpg", 
+        "titlu": "La Rascruce De Vanturi", 
+        "descriere": "Un film clasic tip western", 
+        "timp": "06:00-11:00" 
+        },
+        { "cale_imagine": "tare.jpg", 
+        "titlu": "Tare", 
+        "descriere": "Actiune la intensitate maxima", 
+        "timp": "10:00-20:00", 
+        "autor": "John Doe", 
+        "sursa": "Unsplash", 
+        "licenta": "CC-BY" 
+        },
+        { "cale_imagine": "call.jpg", 
+        "titlu": "Call Me By Your Name", 
+        "descriere": "Un film romantic modern", 
+        "timp": "09:00-15:00" 
+        },
+        { "cale_imagine": "land.jpg", 
+        "titlu": "La La Land", 
+        "descriere": "O poveste impresionanta despre dragoste", 
+        "timp": "11:00-17:00" 
+        },
+        { "cale_imagine": "meb4u.jpg", 
+        "titlu": "Me Before You", 
+        "descriere": "O drama romantica emotionanta", 
+        "timp": "14:00-21:00" 
+        }
+    ]
+}

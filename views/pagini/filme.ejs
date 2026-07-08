@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ro">
+    <head>
+        <meta name="description" content="Pixel Park oferă o gamă variată de filme în format standard, 3D, IMAX și 4DX. Rezervă-ți biletul online!">
+        <meta name="keywords" content="cinema, Pixel Park, filme, bilete, 3D, IMAX, 4DX, vizualizare">
+        <link rel="stylesheet" href="/resurse/css/produse.css" type="text/css" />
+        <title>Pixel Park - Filme în derulare</title>
+        <%- include("../fragmente/head") %>     
+        <script type="text/javascript" src="/resurse/js/produse.js"></script>
+        <script type="text/javascript" src="/resurse/js/produse-cos.js"></script>
+    </head>
+    <body>
+
+    <%- include("../fragmente/header") %>
+
+    <main>
+        <label> Nume film: <input type="text" id="inp-nume"></label>
+        
+        <div> Durată film:
+            <p><label>Scurtmetraj / Animații (durată &lt; 100 min)
+                <input id="i_rad1" name="gr_rad" value="0:100" type="radio"/>
+            </label></p>
+            <p><label>Standard (100 &le; durată &lt; 140 min)
+                <input id="i_rad2" name="gr_rad" value="100:140" type="radio"/>
+            </label></p>
+            <p><label>Lungmetraj / Epic (140 &le; durată)
+                <input id="i_rad3" name="gr_rad" value="140:1000000000" type="radio"/>
+            </label></p>
+            <p><label>Toate duratele
+                <input id="i_rad4" checked name="gr_rad" value="toate" type="radio"/>
+            </label></p>
+        </div>
+
+        <label> Preț minim bilet: <input type="range" id="inp-pret" value="0" min="0" max="70"> <span id="infoRange">(0)</span></label>
+        
+        <label>Gen film:
+            <select id="inp-categorie">
+                <option id="sel-toate" selected value="toate">toate</option>
+                <% for (let opt of locals.optiuni) { %>
+                    <option value="<%- opt.unnest %>"><%- opt.unnest %> </option>
+                <% } %>
+            </select>
+        </label>
+
+        <p>
+            <button class="c1 c2 c3" id="filtrare">Filtreaza</button> 
+            <button id="resetare">Reseteaza</button><br/>
+            <button id="sortCrescNume">Sorteaza crescator dupa pret si nume</button>
+            <button id="sortDescrescNume">Sorteaza descrescator dupa pret si nume</button>
+        </p>
+      
+        <p id="p-suma">Apăsați Alt+"c" pentru suma prețurilor biletelor afișate. </p>
+  
+        <section id="produse">
+            <h2>Filme în derulare</h2>
+            <div class="grid-produse">
+                <% for( let prod of locals.produse) { %>
+                    <article class="produs">
+                        <h3 class="nume">Film: <a href="/produs/<%- prod.id %>"><span class="val-nume"><%- prod.nume %></span></a></h3>
+                        
+                        <div class="info-prod">
+                            <p class="pret">Pret: <span class="val-pret"><%- prod.pret %></span> RON</p>
+                            <p class="calorii">Durată: <span class="val-calorii"><%- prod.durata_minute %></span> minute</p>
+                            <p class="gramaj">Format: <span class="val-gramaj"><%- prod.format_vizualizare %></span></p>
+                        </div>
+                        
+                        <p class="categorie">Gen: <span class="val-categorie"><%- prod.categorie_mare %></span></p>
+                        <p>Locație: <%- prod.categorie_secundara %></p>
+                        <p>Subtitrări: <%- prod.limbi_subtitrare %></p>
+                        <p>3D: <%- prod.este_3d ? 'Da' : 'Nu' %></p>
+                        <p>Descriere: <%- prod.descriere %></p>
+                        
+                        <figure>
+                            <a href="/produs/<%- prod.id %>">
+                                <img src="<%- prod.cale_imagine %>" style="width:50%; height:auto;" alt="[afis <%- prod.nume %>]" />
+                            </a>
+                        </figure>
+                        
+                        <label class="selecteaza-cos">
+                            Selectează pentru rezervare:<br/>
+                            <input type="checkbox" class="select-cos" value="<%- prod.id %>" autocomplete="off">
+                        </label>
+                    </article>
+                <% } %>
+            </div>
+        </section>
+    </main>
+
+    <%- include("../fragmente/footer") %>
+    </body>
+</html>

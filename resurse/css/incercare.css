@@ -350,10 +350,11 @@ iframe {
 }
 
 .link-continut{
+    color: var(--culoare-tabel-celula);
     text-decoration:none;
     border-radius: 20px;
     background-image: radial-gradient(
-        circle,
+        ellipse at center,
         var(--culoare-link) 0%,
         var(--culoare-link) 40%,
         transparent 80%,
@@ -377,6 +378,9 @@ iframe {
     content:"⮳";
     font-size:1.5em;
 }
+.link-continut:visited{
+    color: var(--culoare-negru);
+}
 
 .link-continut::after{
     content: "";
@@ -390,6 +394,7 @@ iframe {
     transform: translate(-50%, -50%);
     transition: 0.5s;
     z-index: -1;
+    
 }
 
 .link-continut:hover::after{
@@ -409,6 +414,61 @@ iframe {
     display: block;
     margin: auto;
     border-radius: 25px;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #eef2f7;
+}
+
+
+.map-section {
+  width: 85%;
+  max-width: 1000px;
+  margin: 40px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+
+.map-section h2 {
+  text-align: center;
+  font-size: 1.6rem;
+  color: #222;
+  margin: 0;
+}
+
+
+.map-image {
+  width: 100%;
+  height: auto;
+  width: 800px;
+  max-width: 100%;
+  display: block;
+  margin: 0 auto;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.map-image:hover {
+  transform: scale(1.02);
+}
+
+
+.map-frame {
+  width: 100%;
+  max-width: 850px;
+  height: 450px;
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
 }
 
 @media screen and (max-width: 1200px) {

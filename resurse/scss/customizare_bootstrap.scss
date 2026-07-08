@@ -1,0 +1,178 @@
+@charset "UTF-8";
+
+// =========================================================
+// 1. DEFINIREA VARIABILELOR TALE DE CULOARE (Schema Cromatică)
+// =========================================================
+$cinema-alb: #ffffff;
+$cinema-negru: #111111;
+$cinema-gri-inchis: #2a2a2a;
+$cinema-gri-deschis: #f4f4f4;
+$cinema-rosu: #e50914; // Un roșu intens, tip cinema/Netflix
+$cinema-text-gri: #6c757d;
+
+
+// =========================================================
+// 2. SUPRASCRIEREA VARIABILELOR BOOTSTRAP (Înainte de import!)
+// =========================================================
+
+// Mapăm culorile tale pe cele principale din Bootstrap
+$primary: $cinema-rosu !default;
+$secondary: $cinema-gri-inchis !default;
+$dark: $cinema-negru !default;
+$light: $cinema-gri-deschis !default;
+
+// Familia de font implicită
+$font-family-base: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !default;
+
+// Dimensiunea literelor heading-urilor (h1 - h3)
+$h1-font-size: 2.8rem !default;
+$h2-font-size: 2.2rem !default;
+$h3-font-size: 1.8rem !default;
+
+// Dimensiunea razelor de border (rotunjirea colțurilor din cerință)
+$border-radius: 14px !default;       
+$border-radius-sm: 8px !default;    
+$border-radius-lg: 24px !default;   
+
+// Dimensiuni de ecran diferite pentru ecrane medii (md) și mari (lg)
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 750px,  
+  lg: 1010px, 
+  xl: 1200px,
+  xxl: 1400px
+) !default;
+
+// Încă o variabilă aleasă de tine (spațierea)
+$spacer: 1.15rem !default; 
+
+
+// =========================================================
+// 3. IMPORTUL BOOTSTRAP
+// =========================================================
+@import "../../node_modules/bootstrap/scss/bootstrap";
+
+
+// =========================================================
+// 4. CELE MINIM 2 TEME SOLICITATE (Folosind variabilele tale)
+// =========================================================
+
+// TEMA 1: Tema Light Premium (Fundal Alb cu text închis și detalii gri)
+.tema-cinema-light {
+  background-color: $cinema-alb !important;
+  color: $cinema-negru !important;
+  border: 1px solid $cinema-gri-deschis !important;
+  
+  // Culori de font pentru un buton din această temă
+  .btn-custom {
+    color: $cinema-alb !important;            /* Litere albe */
+    background-color: $cinema-rosu !important; /* Buton roșu */
+    border: none !important;
+  }
+}
+
+// TEMA 2: Tema Dark Accent (Global pentru toate casetele)
+// =========================================================
+// TEMA DARK COMPLETĂ - REPARARE TEXT ȘI CONTAINERE
+// =========================================================
+body.tema-cinema-dark {
+  background-color: #0b0e11 !important; /* Fundalul general din spatele casetei */
+  color: #e2e8f0 !important;
+
+  // 1. Forțăm absolut orice element mare de tip container să își schimbe fundalul din alb în gri închis
+  main, 
+  section, 
+  article, 
+  .container, 
+  .container-fluid, 
+  .galerie-statica, 
+  .card,
+  div[class*="content"], /* Prinde clase ca .main-content, .page-content */
+  div[class*="wrapper"],
+  div[class*="pagina"],
+  body.tema-cinema-dark > div { /* Prinde primul div direct din body (caseta mare albă) */
+    background-color: #15191e !important; /* Fundal închis, stil cinema */
+    color: #e2e8f0 !important;
+    border: 1px solid #222933 !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+  }
+
+  // 2. Pentru casetele mai mici din interior (cum ar fi grid-ul de filme)
+  #galerie-cinema-grid figure, .card-body {
+    background-color: #1e242c !important; /* Un gri o idee mai deschis pentru contrast */
+    border: 1px solid #2d3643 !important;
+  }
+
+  // 3. Forțăm ABSOLUT toate textele din pagină să aibă culori vizibile pe fundal închis
+  h1, h2, h3, h4, h5, h6, h1 *, h2 *, h3 * {
+    color: #ffffff !important; /* Titlurile devin complet albe */
+  }
+
+  p, span, li, em, i, b, strong, div {
+    color: #cbd5e1 !important; /* Paragrafele și restul textelor devin alb-gri texturat */
+  }
+
+  // Menținem cuvintele îngroșate proeminente
+  strong, b {
+    color: #ffffff !important;
+  }
+
+  // 4. Butonul de schimbare a temei
+  .btn-custom, .btn-outline-danger {
+    color: #ffffff !important;
+    background-color: $cinema-rosu !important;
+    border: none !important;
+    box-shadow: 0 4px 14px rgba(229, 9, 20, 0.4) !important;
+  }
+}
+
+
+// =========================================================
+// 5. CORECTARE BOOTSTRAP
+// =========================================================
+#galerie-cinema-grid figure {
+  margin: 0 !important;
+}
+
+// =========================================================
+// VARIANTĂ EXACTĂ PENTRU CERINȚĂ: efect-css-stilizare-hr
+// =========================================================
+.hr-balonase {
+  border: none !important;
+  height: 40px !important;        /* Înălțimea optimă ca să nu fie tăiate */
+  margin: 40px auto !important;
+  width: 85% !important;          /* Întinderea liniei în pagină */
+  display: block !important;
+  opacity: 1 !important;
+
+  /* Desenăm 4 balonașe (2 roșii sus, 2 gri jos) înghesuite într-un spațiu mic.
+     Folosim procente strânse pentru poziționare ca să forțăm efectul șerpuit/oblic. */
+  background-image: 
+    /* Balonaș 1: Roșu (Sus-Stânga) */
+    radial-gradient(circle at 15% 25%, rgba($cinema-rosu, 0.85) 0px, rgba($cinema-rosu, 0.6) 7px, transparent 8px),
+    /* Balonaș 2: Gri (Jos-Mijloc stânga) */
+    radial-gradient(circle at 40% 75%, rgba(108, 117, 125, 0.8) 0px, rgba(108, 117, 125, 0.4) 6px, transparent 7px),
+    /* Balonaș 3: Roșu (Sus-Mijloc dreapta) */
+    radial-gradient(circle at 65% 30%, rgba($cinema-rosu, 0.85) 0px, rgba($cinema-rosu, 0.6) 7px, transparent 8px),
+    /* Balonaș 4: Gri (Jos-Dreapta) */
+    radial-gradient(circle at 90% 70%, rgba(108, 117, 125, 0.8) 0px, rgba(108, 117, 125, 0.4) 6px, transparent 7px) !important;
+
+  /* Micșorăm lățimea grupului la 120px pentru a le aduce aproape unele de altele,
+     iar repeat-x le va multiplica pe tot ecranul ca pe un lanț */
+  background-size: 120px 100% !important;
+  background-repeat: repeat-x !important;
+
+  /* Masca din cerință: șterge treptat balonașele spre marginile din stânga și dreapta */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%) !important;
+  mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%) !important;
+}
+
+/* Varianta de culori optimizată când activezi Tema Dark */
+body.tema-cinema-dark .hr-balonase {
+  background-image: 
+    radial-gradient(circle at 15% 25%, rgba(255, 60, 70, 0.9) 0px, rgba(255, 60, 70, 0.5) 7px, transparent 8px),
+    radial-gradient(circle at 40% 75%, rgba(220, 220, 220, 0.75) 0px, rgba(220, 220, 220, 0.4) 6px, transparent 7px),
+    radial-gradient(circle at 65% 30%, rgba(255, 60, 70, 0.9) 0px, rgba(255, 60, 70, 0.5) 7px, transparent 8px),
+    radial-gradient(circle at 90% 70%, rgba(220, 220, 220, 0.75) 0px, rgba(220, 220, 220, 0.4) 6px, transparent 7px) !important;
+}

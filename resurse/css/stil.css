@@ -1,0 +1,166 @@
+@charset "UTF-8";
+/* Galeria ocupă toată lățimea */
+.galerie-statica {
+  width: 100% !important;
+  display: block !important;
+  clear: both !important;
+  padding: 0 10px;
+  box-sizing: border-box;
+  margin: 40px 0 !important;
+  border-radius: 15px;
+  background-color: #fff;
+}
+
+/* Galeria ocupă toată lățimea și împinge totul jos în Gridul Pagină */
+.galerie-statica {
+  width: 100% !important;
+  display: block !important;
+  clear: both !important;
+  padding: 0 10px;
+  box-sizing: border-box;
+  margin: 40px 0 !important;
+  grid-column: 1/-1 !important; /* Ocupă de la prima până la ultima coloană a paginii */
+}
+
+/* Containerul Grid */
+#galerie-cinema-grid {
+  display: grid !important;
+  gap: 30px !important;
+  width: 100% !important;
+  counter-reset: index-galerie !important; /* Inițializare counter obligatorie pentru numerotare */
+}
+
+#galerie-cinema-grid figure {
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: visible !important; /* Esențial pentru ca imaginea să poată ieși din cadru când se mărește */
+  border-radius: 15px !important;
+}
+
+#galerie-cinema-grid picture {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+#galerie-cinema-grid img {
+  width: 100% !important;
+  height: 350px !important; /* Ajustat pentru a păstra proporțiile aspectului de ramă */
+  object-fit: cover !important;
+  display: block;
+  /* Tranziția de 1.25 secunde cerută (1s și un sfert) */
+  transition: transform 1.25s ease-out !important;
+  transform-origin: bottom center !important; /* Alinierea graniței de jos la mărire */
+}
+
+/* Stilul pentru Figcaption */
+#galerie-cinema-grid figcaption {
+  padding: 12px !important;
+  background-color: #222 !important;
+  color: #fff !important;
+  text-align: center;
+  transition: background-color 1.25s, color 1.25s !important;
+  z-index: 10;
+}
+
+/* --- NUMEROTARE AUTOMATĂ (a, b, c...) --- */
+#galerie-cinema-grid figcaption::before {
+  counter-increment: index-galerie !important;
+  content: counter(index-galerie, lower-alpha) ") " !important;
+  font-weight: bold !important;
+}
+
+/* --- TRANZIȚIE LA HOVER --- */
+#galerie-cinema-grid figure:hover img {
+  transform: scale(1.3) !important; /* Mărire cu 30% */
+  z-index: 99 !important;
+}
+
+#galerie-cinema-grid figure:hover figcaption {
+  background-color: #ffcc00 !important; /* Culoare fundal la hover */
+  color: #111 !important; /* Culoare text la hover */
+}
+
+/* --- RESPONSIVENESS ȘI ARANJARE COLOANE --- */
+/* Ecran Mare: Grid 3x4 cu centrul gol (Rama de 10 imagini) */
+@media (min-width: 1001px) {
+  #galerie-cinema-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    grid-template-rows: repeat(4, auto) !important;
+  }
+  /* Maparea manuală a celor 10 elemente pentru a lăsa coordonatele (col 2, rând 2) și (col 2, rând 3) libere */
+  .img-0 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .img-1 {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .img-2 {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .img-3 {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  /* Celula din mijloc rând 2 (Coloana 2, Rândul 2) rămâne liberă */
+  .img-4 {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .img-5 {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  /* Celula din mijloc rând 3 (Coloana 2, Rândul 3) rămâne liberă */
+  .img-6 {
+    grid-column: 3;
+    grid-row: 3;
+  }
+  .img-7 {
+    grid-column: 1;
+    grid-row: 4;
+  }
+  .img-8 {
+    grid-column: 2;
+    grid-row: 4;
+  }
+  .img-9 {
+    grid-column: 3;
+    grid-row: 4;
+  }
+}
+/* Ecran Mediu: Două coloane, curgere naturală */
+@media (max-width: 1000px) and (min-width: 601px) {
+  #galerie-cinema-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  /* Resetăm așezarea manuală de pe ecranul mare */
+  #galerie-cinema-grid figure {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+  #galerie-cinema-grid img {
+    height: 300px !important;
+  }
+}
+/* Ecran Mic: O singură coloană */
+@media (max-width: 600px) {
+  #galerie-cinema-grid {
+    grid-template-columns: 1fr !important;
+  }
+  /* Resetăm așezarea manuală */
+  #galerie-cinema-grid figure {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+  #galerie-cinema-grid img {
+    height: 220px !important;
+  }
+}

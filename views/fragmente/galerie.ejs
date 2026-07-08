@@ -1,0 +1,25 @@
+<div class="galerie-statica">
+    <h2 class="titlu-galerie-sectiune">Acum în derulare</h2>
+    <div id="galerie-cinema-grid">
+        <% if (locals.imagini && locals.imagini.length > 0) { %>
+            <% imagini.forEach(function(img, index) { %>
+                <figure title="<%= img.descriere %>" class="img-<%= index %>">
+                    <picture>
+                        <source srcset="<%= img.fisier_mic %>" media="(max-width: 500px)">
+                        <source srcset="<%= img.fisier_mediu %>" media="(max-width: 1000px)">
+                        <img src="<%= img.fisier_original %>" alt="<%= img.alt ? img.alt : img.cale_imagine %>">
+                    </picture>
+                    <figcaption>
+                        <span class="titru-galerie"><%= img.titlu %></span>
+                        <% if (img.autor) { %>
+                            <br>
+                            <small class="atribuire">Sursa: <%= img.sursa %> de <%= img.autor %> (<%= img.licenta %>)</small>
+                        <% } %>
+                    </figcaption>
+                </figure>
+            <% }); %>
+        <% } else { %>
+            <p>Nu există filme disponibile în acest interval orar.</p>
+        <% } %>
+    </div>
+</div>
